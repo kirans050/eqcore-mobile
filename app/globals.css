@@ -116,14 +116,87 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings:
+    "tnum" on,
+    "lnum" on;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif !important;
+  letter-spacing: -0.025rem !important;
+}
+
+/* Light theme defaults — applied before JS runs so there's no flash of dark theme */
+:root {
+  --colorBackground: #f5f5f5;
+  --colorBackgroundPrimary: #ffffff;
+  --colorBackgroundSecondary: #f0f0f0;
+  --colorSegmentBackground: #007aff;
+  --colorBorder: #e5e5e5;
+  --colorText: #0a0a0a;
+  --colorTextSecondary: #737373;
+  --colorTextTertiary: rgba(0, 0, 0, 0.45);
+  --colorTextMuted: #9a9a9a;
+  --colorTextLight: #0a0a0a;
+  --colorPrimary: #007aff;
+  --colorSuccess: #22c55e;
+  --colorError: #ef4444;
+  --colorNeutral: #3b82f6;
+  --colorBadgeDemo: #3b82f6;
+  --colorPillActiveBg: #ffffff;
+  --colorPillActiveText: #0a0a0a;
+  --colorPillInactiveText: #737373;
+  --colorPriceTagUp: #c0d4fa;
+  --colorPriceTagDown: #fee2e2;
+  --colorPriceTagNeutral: #dbeafe;
+  --colorHeaderBg: #ffffff;
+  --colorShadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply font-sans;
+    background-color: var(--colorBackground);
+    color: var(--colorText);
   }
   html {
     @apply font-sans;
   }
+}
+
+/* Hide scrollbar for Chrome, Safari and Edge */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for Firefox */
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Hide scrollbar for IE */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+}
+
+/* Target shadcn InputGroupInput specifically */
+[data-slot="input-group-control"] input:focus-visible,
+.InputGroupInput:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  ring: none !important;
+  ring-offset: none !important;
+}
+
+[data-vaul-drawer-direction="bottom"] [class*="h-1"],
+[data-vaul-drawer-direction="bottom"] [class*="handle"] {
+  display: none !important;
 }

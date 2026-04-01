@@ -1,6 +1,12 @@
 "use client";
 
-import { CalendarDays, ChevronDown, IdCard, Settings } from "lucide-react";
+import {
+  CalendarDays,
+  ChevronDown,
+  ChevronRight,
+  IdCard,
+  Settings,
+} from "lucide-react";
 import IndicesSection from "../HomeTab/IndicesSection";
 import {
   DiscoverMarket,
@@ -23,10 +29,18 @@ import NewsSection from "../HomeTab/NewsSection";
 import PortfolioSection from "../HomeTab/PortfolioSection";
 import { Card, CardContent } from "../ui/card";
 import { useAppContext } from "@/lib/AppContext";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function HomeTab({ greetingRef }: any) {
-  const { setActiveTab } = useAppContext();
+  const {
+    setActiveTab,
+    language,
+    accountsList,
+    accountTab,
+    accountSelected,
+    setOpenAccountModal,
+    selectedAccount,
+  } = useAppContext();
   const indicesData: IndicesData = {
     America: [
       {
@@ -297,10 +311,14 @@ export default function HomeTab({ greetingRef }: any) {
       <div className="mb-5">
         <div ref={greetingRef} className="px-8 pb-4 pt-3">
           <h1 className="text-xl" style={{ color: "var(--colorText)" }}>
-            Good evening, Prakash!
+            {language.Home["Good_evening"]}, Prakash!
           </h1>
-          <button className="mt-1 flex items-center gap-1 text-sm">
-            Account1 (CFD)
+          <button
+            className="mt-1 flex items-center gap-1 text-sm"
+            onClick={() => setOpenAccountModal(true)}
+          >
+            {selectedAccount?.name}{" "}
+            {selectedAccount?.type && `(${selectedAccount?.type})`}
             <ChevronDown className="h-3.5 w-3.5" />
           </button>
           <div className="mt-1 flex items-baseline gap-2">
@@ -308,47 +326,65 @@ export default function HomeTab({ greetingRef }: any) {
               className="text-2xl font-semibold"
               style={{ color: "var(--colorText)" }}
             >
-              $1,019.18
+              ${selectedAccount?.equity || 0}
             </span>
             <span
               className="text-base"
-              style={{ color: "var(--colorSuccess)" }}
+              style={{ color: "var(--colorPrimary)" }}
             >
-              +$19.21
+              {selectedAccount?.pl ? (selectedAccount?.pl > 0 ? "+" : "-") : ""}
+              ${selectedAccount?.pl || 0}
             </span>
           </div>
-          <div className="text-xs">Margin &nbsp;|&nbsp; $8.63 • 11747.96%</div>
+          <div className="text-xs">
+            {selectedAccount?.equity != 0 ? (
+              <>
+                {language.Home["Margin"]} &nbsp;|&nbsp; $
+                {selectedAccount?.margin} • {selectedAccount?.free_margin}%
+              </>
+            ) : (
+              <>{language.Home["Margin"]} &nbsp;|&nbsp; $0</>
+            )}
+          </div>
         </div>
         <Card className="mx-4 py-3">
           {kycStep == 0 ? (
             <CardContent
               className="flex items-center justify-between"
-              onClick={() => setActiveTab("registration")}
+              onClick={() =>
+                setActiveTab((value: any) => {
+                  return { prev: value.current, current: "registration" };
+                })
+              }
             >
               <div className="flex items-center gap-2">
                 <CalendarDays size={18} />
                 <span className="text-sm font-semibold">
-                  Complete your registration
+                  {language.Home["Complete_your_registration"]}
                 </span>
               </div>
-              <ChevronDown
-                className="h-4 w-4 -rotate-90"
+              <ChevronRight
+                className="h-4 w-4"
                 style={{ color: "var(--colorTextSecondary)" }}
               />
             </CardContent>
           ) : (
             <CardContent
               className="flex items-center justify-between"
-              onClick={() => setActiveTab("kyc")}
+              onClick={() =>
+                setActiveTab((value: any) => {
+                  return { prev: value.current, current: "kyc" };
+                })
+              }
             >
               <div className="flex items-center gap-2">
                 <IdCard size={18} />
                 <span className="text-sm font-semibold">
-                  Please upload your ID
+                  {language.Home["Please_upload_your_ID"]}
                 </span>
               </div>
-              <ChevronDown
-                className="h-4 w-4 -rotate-90"
+              <ChevronRight
+                className="h-4 w-4"
                 style={{ color: "var(--colorTextSecondary)" }}
               />
             </CardContent>
@@ -377,7 +413,7 @@ export default function HomeTab({ greetingRef }: any) {
           }}
         >
           <Settings className="h-4 w-4" />
-          Edit
+          {language.Home["Edit"]}
         </button>
       </div>
     </div>

@@ -2,6 +2,8 @@ import { VolatileItem } from "@/types/HomeTab";
 import AreaChart from "../common/AreaChart";
 import { Card, CardContent } from "../ui/card";
 import SectionHeader from "./SectionHeader";
+import { useAppContext } from "@/lib/AppContext";
+import { LockKeyhole } from "lucide-react";
 
 function MostVolatileSection({
   volatile,
@@ -10,6 +12,7 @@ function MostVolatileSection({
   volatile: VolatileItem[];
   favSparklines: number[];
 }) {
+  const { language } = useAppContext();
   return (
     <div className="mb-4">
       <SectionHeader title="Most volatile" showArrow={true} />
@@ -40,7 +43,7 @@ function MostVolatileSection({
                         className="flex items-center gap-1 text-xs"
                         style={{ color: "var(--colorTextSecondary)" }}
                       >
-                        <span>🔒</span> Closed
+                        <LockKeyhole size={12} /> {language.Home["Closed"]}
                       </p>
                     )}
                   </div>
@@ -72,7 +75,7 @@ function MostVolatileSection({
               className="text-sm"
               style={{ color: "var(--colorPrimary)" }}
             >
-              Show all
+              {language.Home["Show_all"]}
             </button>
           </div>
         </CardContent>

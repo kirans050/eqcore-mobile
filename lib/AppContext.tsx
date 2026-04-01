@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useContext, useState, useRef } from "react";
+import { createContext, useContext, useState, useRef, useEffect } from "react";
 import { useTheme, ThemeMode, ThemeColors } from "@/lib/useTheme";
-import { Tab } from "@/components/BottomNav";
+import en from "@/messages/en.json";
 
 interface AppContextValue {
   // Theme
@@ -14,8 +14,28 @@ interface AppContextValue {
   setHeaderCollapsed: (v: boolean) => void;
   // Scroll container ref — attach to <main> so header can detect scroll
   scrollRef: React.RefObject<HTMLDivElement | null>;
-  activeTab: Tab;
-  setActiveTab: (tab: Tab) => void;
+  activeTab: any;
+  setActiveTab: (tab: any) => void;
+  openSidebar: boolean;
+  setOpenSidebar: (tab: boolean) => void;
+  hideHeader: boolean;
+  setHideHeader: (tab: boolean) => void;
+  hideNavBar: boolean;
+  setHideNavBar: (tab: boolean) => void;
+  language: any;
+  setLanguage: (tab: boolean) => void;
+  accountsList: any;
+  setAccountsList: (tab: any) => void;
+  accountTab: string;
+  setAccountTab: (tab: any) => void;
+  accountSelected: 0;
+  setAccountSelected: (tab: any) => void;
+  KycVerified: boolean;
+  setKycVerified: (tab: any) => void;
+  openAccountModal: boolean;
+  setOpenAccountModal: (tab: any) => void;
+  selectedAccount: any;
+  setSelectedAccount: (tab: any) => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -24,7 +44,65 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const { mode, themeColors, toggleTheme } = useTheme();
   const [headerCollapsed, setHeaderCollapsed] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  const [activeTab, setActiveTab] = useState<Tab>("home");
+  const [activeTab, setActiveTab] = useState<any>({
+    current: "TradeDetails",
+    prev: "",
+  });
+  const [openSidebar, setOpenSidebar] = useState(false);
+  const [hideHeader, setHideHeader] = useState(true);
+  const [hideNavBar, setHideNavBar] = useState(true);
+  const [language, setLanguage] = useState<any>({
+    ...en,
+  });
+  const [accountsList, setAccountsList] = useState<any>({
+    Live: [
+      {
+        name: "Account 1",
+        type: "CFD",
+        login: 5006040,
+        balance: 0,
+        equity: 0,
+        pl: 0,
+        margin: 0,
+        free_margin: 0,
+      },
+    ],
+    Demo: [
+      {
+        name: "Account 1",
+        type: "CFD",
+        login: 5007038,
+        balance: 1051.71,
+        equity: 1059.16,
+        pl: 59.54,
+        margin: 7.45,
+        free_margin: 14215.68,
+      },
+      {
+        name: "Account 2",
+        type: "CFD",
+        login: 5007039,
+        balance: 1351.71,
+        equity: 1269.16,
+        pl: -39.74,
+        margin: 8.45,
+        free_margin: 10215.68,
+      },
+    ],
+  });
+  const [accountTab, setAccountTab] = useState<string>("Demo");
+  const [accountSelected, setAccountSelected] = useState<any>(5007038);
+  const [KycVerified, setKycVerified] = useState(false);
+  const [openAccountModal, setOpenAccountModal] = useState(false);
+  const [selectedAccount, setSelectedAccount] = useState<any>({});
+
+  useEffect(() => {
+    let arr = accountsList[accountTab] || [];
+    let acc = arr?.find((item: any) => item?.login == accountSelected) || {};
+    if (Object?.keys(acc)?.length) {
+      setSelectedAccount(acc);
+    }
+  }, [accountSelected, accountsList, accountTab]);
 
   return (
     <AppContext.Provider
@@ -37,6 +115,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         scrollRef,
         activeTab,
         setActiveTab,
+        openSidebar,
+        setOpenSidebar,
+        hideNavBar,
+        setHideNavBar,
+        hideHeader,
+        setHideHeader,
+        language,
+        setLanguage,
+        accountsList,
+        setAccountsList,
+        accountTab,
+        setAccountTab,
+        accountSelected,
+        setAccountSelected,
+        KycVerified,
+        setKycVerified,
+        openAccountModal,
+        setOpenAccountModal,
+        selectedAccount,
+        setSelectedAccount,
       }}
     >
       {children}

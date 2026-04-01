@@ -3,6 +3,8 @@ import "./globals.css";
 import light from "@/themes/light.json";
 import dark from "@/themes/dark.json";
 import { AppProvider } from "@/lib/AppContext";
+import { Toaster } from "sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 export const metadata: Metadata = {
   title: "EQCore Mobile",
@@ -36,7 +38,10 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <AppProvider>{children}</AppProvider>
+        <TooltipProvider>
+          <Toaster />
+          <AppProvider>{children}</AppProvider>
+        </TooltipProvider>
       </body>
     </html>
   );

@@ -5,6 +5,7 @@ import { Button } from "../ui/button";
 import AnimationView from "../common/AnimationView";
 import ComponentHeader from "./Header";
 import ComponentFooter from "./Footer";
+import { useAppContext } from "@/lib/AppContext";
 
 const OtpVerification = ({
   setActiveTab,
@@ -16,6 +17,7 @@ const OtpVerification = ({
   disableOtpContinueBtn,
   startTimer,
 }: any) => {
+  const { language } = useAppContext();
   const [isVisible, setIsVisible] = useState(true);
 
   const formatTime = (seconds: number) => {
@@ -40,10 +42,10 @@ const OtpVerification = ({
           <div className="w-full flex flex-col items-center gap-1">
             <Smartphone size={40} />
             <p className="text-center text-sm font-semibold">
-              Enter 6-digit code
+              {language.Registration["Enter_6-digit_code"]}
             </p>
             <p className="text-center text-xs">
-              We sent the one-time security code for verification to +971
+              {language.Registration["one_time_code_sent_message"]} +971
               1111111111
             </p>
             <InputGroup>
@@ -80,11 +82,11 @@ const OtpVerification = ({
             </InputGroup>
             {timeLeft == 0 ? (
               <Button variant="secondary" onClick={() => startTimer()}>
-                Resend code
+                {language.Registration["Resend_code"]}
               </Button>
             ) : (
               <p className="text-center text-xs">
-                Resent code in {formatTime(timeLeft)}
+                {language.Registration["Resent_code_in"]} {formatTime(timeLeft)}
               </p>
             )}
           </div>

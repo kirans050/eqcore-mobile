@@ -131,6 +131,10 @@ body {
   letter-spacing: -0.025rem !important;
 }
 
+p {
+  margin: 0;
+}
+
 /* Light theme defaults — applied before JS runs so there's no flash of dark theme */
 :root {
   --colorBackground: #f5f5f5;
@@ -156,6 +160,7 @@ body {
   --colorPriceTagNeutral: #dbeafe;
   --colorHeaderBg: #ffffff;
   --colorShadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --form-backgroundColor: #f0eded;
 }
 
 @layer base {
@@ -198,5 +203,17 @@ body {
 
 [data-vaul-drawer-direction="bottom"] [class*="h-1"],
 [data-vaul-drawer-direction="bottom"] [class*="handle"] {
+  display: none !important;
+}
+
+[data-vaul-drawer-direction="left"] {
+  width: 100% !important;
+}
+
+/* .AccordionTrigger svg {
+  display: none !important;
+} */
+
+.AccordionTrigger [data-slot="accordion-trigger-icon"] {
   display: none !important;
 }

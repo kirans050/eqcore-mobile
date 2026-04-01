@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 
 function SectionHeader({
   title,
@@ -13,8 +13,8 @@ function SectionHeader({
         {title}
       </h2>
       {showArrow && (
-        <ChevronDown
-          className="h-4 w-4 -rotate-90"
+        <ChevronRight
+          className="h-4 w-4 "
           style={{ color: "var(--colorTextSecondary)" }}
         />
       )}

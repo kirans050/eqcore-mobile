@@ -71,10 +71,6 @@ const Registration = () => {
     }
   }, [phoneNumber]);
 
-  useEffect(() => {
-    console.log("registrationStep", registrationStep);
-  }, [registrationStep]);
-
   return (
     <>
       {registrationStep == "phone" ? (

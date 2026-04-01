@@ -1,10 +1,12 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { Card, CardContent } from "../ui/card";
 import { cn } from "@/lib/utils";
 import SectionHeader from "./SectionHeader";
 import { Watchlist } from "@/types/HomeTab";
+import { useAppContext } from "@/lib/AppContext";
 
 function CuratedWatchlistsSection({ watchlists }: { watchlists: Watchlist[] }) {
+  const { language } = useAppContext();
   return (
     <div className="mb-4">
       <SectionHeader title="Curated watchlists" showArrow={true} />
@@ -37,11 +39,11 @@ function CuratedWatchlistsSection({ watchlists }: { watchlists: Watchlist[] }) {
         >
           <CardContent>
             <div className="flex flex-col items-center justify-center">
-              <ChevronDown
-                className="h-6 w-6 -rotate-90"
+              <ChevronRight
+                className="h-6 w-6"
                 style={{ color: "var(--colorTextSecondary)" }}
               />
-              <p className="text-sm drop-shadow">View all</p>
+              <p className="text-sm drop-shadow">{language.Home["View_all"]}</p>
             </div>
           </CardContent>
         </Card>

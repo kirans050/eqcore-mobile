@@ -3,8 +3,10 @@ import { Card, CardContent } from "../ui/card";
 import SectionHeader from "./SectionHeader";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { useAppContext } from "@/lib/AppContext";
 
 function PortfolioSection() {
+  const { language } = useAppContext();
   const [openTrades, setOpenTrades] = useState(true);
   return (
     <div className="mb-4">
@@ -20,7 +22,7 @@ function PortfolioSection() {
                 className="text-sm font-semibold"
                 style={{ color: "var(--colorText)" }}
               >
-                Open trades
+                {language.Home["Open_trades"]}
               </span>
               <ChevronDown
                 className={cn(
@@ -67,12 +69,14 @@ function PortfolioSection() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-sm font-semibold">Available to trade</div>
+                <div className="text-sm font-semibold">
+                  {language.Home["Available_to_trade"]}
+                </div>
                 <div
                   className="text-xs"
                   style={{ color: "var(--colorTextSecondary)" }}
                 >
-                  US Dollar
+                  {language.Home["US_Dollar"]}
                 </div>
               </div>
               <div className="text-sm font-bold">$1,005.93</div>

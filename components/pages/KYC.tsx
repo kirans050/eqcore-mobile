@@ -1,5 +1,6 @@
 import {
   ChevronDown,
+  ChevronRight,
   Flag,
   Focus,
   House,
@@ -43,6 +44,7 @@ const KycDocumentPhoto = ({
   setDocument,
 }: any) => {
   const [rotateAngle, setRotateAngle] = useState(0);
+  const { language } = useAppContext();
 
   return (
     <div className="flex flex-col py-4 px-4 gap-5 h-full">
@@ -63,7 +65,9 @@ const KycDocumentPhoto = ({
       <div className="flex flex-1 grow flex-col gap-3 justify-between">
         <div className="flex flex-col flex-1">
           <p className="text-base font-bold text-center">
-            Take a photo of your {type} document
+            {type == "front"
+              ? language.KYC["front_document_photo"]
+              : language.KYC["back_document_photo"]}
           </p>
           <div className="flex-1 w-full h-[300px]">
             {document[type] && (
@@ -97,8 +101,7 @@ const KycDocumentPhoto = ({
               Residence permit/Emirates ID
             </p>
             <p className="text-xs text-center">
-              Make sure that all the information on the document is visible and
-              easy to read
+              {language.KYC["kyc_document_visible_info"]}
             </p>
           </div>
           <div className="flex flex-col gap-2">
@@ -116,7 +119,7 @@ const KycDocumentPhoto = ({
                 }
               }}
             >
-              Confirm and continue
+              {language.KYC["Confirm_and_continue"]}
             </Button>
             <Button
               variant="outline"
@@ -124,7 +127,7 @@ const KycDocumentPhoto = ({
               className={"w-full"}
               onClick={() => takePhoto(type)}
             >
-              Retake photo
+              {language.KYC["Retake_photo"]}
             </Button>
           </div>
         </div>
@@ -134,7 +137,7 @@ const KycDocumentPhoto = ({
 };
 
 const KYC = () => {
-  const { setActiveTab } = useAppContext();
+  const { setActiveTab, language } = useAppContext();
   const [isVisible, setIsVisible] = useState(true);
   const [kycStep, setKycStep] = useState(0);
   const dialogRef = useRef<any>(null);
@@ -156,7 +159,7 @@ const KYC = () => {
     { value: "AU", label: "Australia" },
     { value: "DE", label: "Germany" },
     { value: "FR", label: "France" },
-    { value: "SG", label: "Singapore 1" },
+    { value: "SG", label: "Singapore" },
     { value: "AE", label: "United Arab Emirates" },
     { value: "JP", label: "Japan" },
   ];
@@ -201,53 +204,63 @@ const KYC = () => {
             onClick={() => {
               setIsVisible(false);
               setTimeout(() => {
-                setActiveTab("home");
+                setActiveTab((value: any) => {
+                  return { prev: "home", current: value.prev };
+                });
               }, 300);
             }}
           />
           <div className="flex h-full grow flex-col gap-3 justify-between">
             <div className="flex flex-col">
-              <p className="text-base font-bold text-center">Verify it's you</p>
+              <p className="text-base font-bold text-center">
+                {language.KYC["Verify_it's_you"]}
+              </p>
               <p
                 className="text-xs text-center"
                 style={{ color: `var(--colorTextSecondary)` }}
               >
-                in just a few minutes
+                {language.KYC["in_just_a_few_minutes"]}
               </p>
               <div className="flex flex-col gap-5 mt-2">
                 <div className="flex items-start gap-2 justify-start">
                   <IdCard size={20} />
                   <div>
-                    <p className="text-sm font-bold">Upload ID</p>
+                    <p className="text-sm font-bold">
+                      {language.KYC["Upload_ID"]}
+                    </p>
                     <p
                       className="text-xs"
                       style={{ color: `var(--colorTextSecondary)` }}
                     >
-                      Share a photo of your document
+                      {language.KYC["Share_a_photo_of_your_document"]}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2 justify-start">
                   <IdCard size={20} />
                   <div>
-                    <p className="text-sm font-bold">Upload your second ID</p>
+                    <p className="text-sm font-bold">
+                      {language.KYC["Upload_your_second_ID"]}
+                    </p>
                     <p
                       className="text-xs"
                       style={{ color: `var(--colorTextSecondary)` }}
                     >
-                      Share a photo of your second document
+                      {language.KYC["Share_a_photo_of_your_second_document"]}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2 justify-start">
                   <IdCard size={20} />
                   <div>
-                    <p className="text-sm font-bold">Selfie</p>
+                    <p className="text-sm font-bold">
+                      {language.KYC["Selfie"]}
+                    </p>
                     <p
                       className="text-xs"
                       style={{ color: `var(--colorTextSecondary)` }}
                     >
-                      it only takes a minute
+                      {language.KYC["it_only_takes_a_minute"]}
                     </p>
                   </div>
                 </div>
@@ -261,7 +274,7 @@ const KYC = () => {
               className={"w-full"}
               onClick={() => setKycStep(1)}
             >
-              Continue
+              {language.KYC["Continue"]}
             </Button>
           </div>
         </div>
@@ -271,7 +284,7 @@ const KYC = () => {
           <div className="flex h-full grow flex-col gap-3 justify-between">
             <div className="flex flex-col gap-3">
               <p className="text-base font-bold text-center">
-                Select document type and issuing country
+                {language.KYC["Select_document_type_and_issuing_country"]}
               </p>
 
               <div className="flex flex-col gap-2 mt-2">
@@ -281,7 +294,7 @@ const KYC = () => {
                     color: `var(--colorTextSecondary)`,
                   }}
                 >
-                  issuing country
+                  {language.KYC["issuing_country"]}
                 </p>
                 <Card className="mx-0 py-2">
                   <CardContent
@@ -291,8 +304,8 @@ const KYC = () => {
                     <p className="text-sm font-bold flex items-center gap-2">
                       <Flag size={18} /> {countrySelected}
                     </p>
-                    <ChevronDown
-                      className="h-4 w-4 -rotate-90"
+                    <ChevronRight
+                      className="h-4 w-4"
                       style={{ color: "var(--colorTextSecondary)" }}
                     />
                   </CardContent>
@@ -303,8 +316,11 @@ const KYC = () => {
                     color: `var(--colorTextSecondary)`,
                   }}
                 >
-                  Sorry we do not accept documents issued by the seleced
-                  country.
+                  {
+                    language.KYC[
+                      "do_not_accept_documents_issued_by_seleced_country."
+                    ]
+                  }
                 </p>
               </div>
 
@@ -315,7 +331,7 @@ const KYC = () => {
                     color: `var(--colorTextSecondary)`,
                   }}
                 >
-                  Document type
+                  {language.KYC["Document_type"]}
                 </p>
                 <Card className="mx-0 py-2">
                   <CardContent className="flex items-center justify-between">
@@ -337,8 +353,14 @@ const KYC = () => {
                   color: `var(--colorTextSecondary)`,
                 }}
               >
-                Can't find your document type or country? Contact{" "}
-                <span style={{ color: `var(--colorPrimary)` }}>support</span>
+                {
+                  language.KYC[
+                    "Can't_find_your_document_type_or_country_Contact"
+                  ]
+                }{" "}
+                <span style={{ color: `var(--colorPrimary)` }}>
+                  {language.KYC["support"]}
+                </span>
               </p>
               <Button
                 variant="default"
@@ -355,7 +377,7 @@ const KYC = () => {
                   }
                 }}
               >
-                Continue
+                {language.KYC["Continue"]}
               </Button>
             </div>
           </div>
@@ -366,20 +388,24 @@ const KYC = () => {
           <div className="flex h-full grow flex-col gap-3 justify-between">
             <div className="flex flex-col">
               <p className="text-base font-bold text-center">
-                Take a photo of your document
+                {language.KYC["Take_a_photo_of_your_document"]}
               </p>
               <p
                 className="text-xs text-center"
                 style={{ color: `var(--colorTextSecondary)` }}
               >
-                Make sure the whole document is clear and easy to read.
+                {
+                  language.KYC[
+                    "Make_sure_the_whole_document_is_clear_and_easy_to_read"
+                  ]
+                }
               </p>
               <div className="flex flex-col gap-3 mt-4">
                 <Card className="">
                   <CardContent className="flex items-center gap-3">
                     <Focus size={50} />
                     <div className="flex flex-col">
-                      <p className="text-green-500">Do</p>
+                      <p className="text-green-500">{language.KYC["Do"]}</p>
                       <ul className="list-disc [&>li] ml-5">
                         <li
                           className="text-xs"
@@ -387,7 +413,7 @@ const KYC = () => {
                             color: `var(--colorTextSecondary)`,
                           }}
                         >
-                          Capture all 4 corners
+                          {language.KYC["Capture_all_4_corners"]}
                         </li>
                         <li
                           className="text-xs"
@@ -395,7 +421,7 @@ const KYC = () => {
                             color: `var(--colorTextSecondary)`,
                           }}
                         >
-                          Keep text and details visible
+                          {language.KYC["Keep text and details visible"]}
                         </li>
                       </ul>
                     </div>
@@ -405,7 +431,7 @@ const KYC = () => {
                   <CardContent className="flex items-center gap-3">
                     <Focus size={50} />
                     <div className="flex flex-col">
-                      <p className="text-red-500">Do not</p>
+                      <p className="text-red-500">{language.KYC["Do_not"]}</p>
                       <ul className="list-disc [&>li] ml-5">
                         <li
                           className="text-xs"
@@ -413,7 +439,7 @@ const KYC = () => {
                             color: `var(--colorTextSecondary)`,
                           }}
                         >
-                          Capture only section of the document
+                          {language.KYC["Capture_only_section_of_the_document"]}
                         </li>
                         <li
                           className="text-xs"
@@ -421,7 +447,7 @@ const KYC = () => {
                             color: `var(--colorTextSecondary)`,
                           }}
                         >
-                          Photograph screenshots or copies
+                          {language.KYC["Photograph_screenshots_or_copies"]}
                         </li>
                       </ul>
                     </div>
@@ -440,7 +466,7 @@ const KYC = () => {
                 setKycStep(3);
               }}
             >
-              Take photo
+              {language.KYC["Take_photo"]}
             </Button>
           </div>
         </div>
@@ -489,15 +515,28 @@ const KYC = () => {
                 setOpenCountryDrawer(false);
               }}
             />
-            <InputGroup>
+            <InputGroup
+              style={{
+                background: `var(--form-backgroundColor)`,
+              }}
+            >
               <InputGroupInput
                 id="inline-start-input"
                 placeholder="Search..."
                 value={countryInputSearch}
                 onChange={(e) => setCountryInputSearch(e.target.value)}
+                style={{
+                  background: `var(--form-backgroundColor)`,
+                }}
               />
-              <InputGroupAddon align="inline-start">
-                <SearchIcon className="text-muted-foreground" />
+              <InputGroupAddon
+                align="inline-start"
+                style={{
+                  background: `var(--form-backgroundColor)`,
+                  height: "100%",
+                }}
+              >
+                <SearchIcon className="text-muted-foreground h-full" />
               </InputGroupAddon>
             </InputGroup>
             <div className="flex-1 min-h-0 overflow-auto">

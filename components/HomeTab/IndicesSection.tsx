@@ -10,7 +10,12 @@ function IndicesSection({ indicesData }: { indicesData: IndicesData }) {
       <Card className="mx-4 py-2">
         <CardContent className="p-0">
           <Tabs defaultValue="America">
-            <TabsList className="mx-4 mt-3 mb-3 w-[calc(100%-32px)]">
+            <TabsList
+              className="mx-4 mt-3 mb-3 w-[calc(100%-32px)]"
+              style={{
+                background: `var(--form-backgroundColor)`,
+              }}
+            >
               {["America", "Europe", "Asia"].map((region) => (
                 <TabsTrigger key={region} value={region} className="flex-1">
                   {region}

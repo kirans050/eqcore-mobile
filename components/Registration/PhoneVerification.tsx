@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import AnimationView from "../common/AnimationView";
-import { Button } from "../ui/button";
 import ComponentHeader from "./Header";
 import { Smartphone } from "lucide-react";
 import {
@@ -17,6 +16,7 @@ import {
   InputGroupInput,
 } from "../ui/input-group";
 import ComponentFooter from "./Footer";
+import { useAppContext } from "@/lib/AppContext";
 
 const PhoneVerification = ({
   items,
@@ -30,6 +30,7 @@ const PhoneVerification = ({
   showVerifyLaterBtn,
 }: any) => {
   const [isVisible, setIsVisible] = useState(true);
+  const { language } = useAppContext();
   return (
     <AnimationView animation="rightToLeft" isVisible={isVisible}>
       <div className="flex flex-col py-4 px-4 gap-5 h-full">
@@ -43,10 +44,10 @@ const PhoneVerification = ({
           <div className="w-full flex flex-col items-center gap-1">
             <Smartphone size={40} />
             <p className="text-center text-sm font-semibold">
-              Enter your phone number
+              {language.Registration["Enter_your_phone_number"]}
             </p>
             <p className="text-center text-xs">
-              We'll send you a one-time passcode to confirm it's yours
+              {language.Registration["one_time_passcode_message"]}
             </p>
             <div className="flex items-center gap-1 justify-start w-full">
               <Select

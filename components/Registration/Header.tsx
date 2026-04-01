@@ -1,15 +1,6 @@
 import { ArrowLeft, MessageCircleMore, X } from "lucide-react";
 import { memo } from "react";
 import { Button } from "../ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "../ui/dialog";
 import { cn } from "@/lib/utils";
 import {
   Drawer,
@@ -21,8 +12,10 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
+import { useAppContext } from "@/lib/AppContext";
 
 const DrawerComponent = memo(({ setActiveTab, setIsVisible }: any) => {
+  const { language } = useAppContext();
   return (
     <Drawer>
       <DrawerTrigger asChild>
@@ -32,14 +25,16 @@ const DrawerComponent = memo(({ setActiveTab, setIsVisible }: any) => {
         <DrawerHeader>
           <DrawerTitle>
             <div className="flex justify-center relative">
-              <p className="text-center text-sm">Need a break?</p>
+              <p className="text-center text-sm">
+                {language.Registration["Need_a_break"]}
+              </p>
               <DrawerClose asChild>
                 <X size={18} className="absolute right-0 top-0" />
               </DrawerClose>
             </div>
           </DrawerTitle>
           <DrawerDescription className={"text-xs text-center"}>
-            No problem. You can pick up where you lefot off later.
+            {language.Registration["drawer_discription"]}
           </DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
@@ -53,11 +48,13 @@ const DrawerComponent = memo(({ setActiveTab, setIsVisible }: any) => {
               onClick={() => {
                 setIsVisible(false);
                 setTimeout(() => {
-                  setActiveTab("home");
+                  setActiveTab((value: any) => {
+                    return { prev: "home", current: value.prev };
+                  });
                 }, 300);
               }}
             >
-              Save and exit
+              {language.Registration["Save_and_exit"]}
             </Button>
           </DrawerClose>
           <DrawerClose asChild>
@@ -67,11 +64,13 @@ const DrawerComponent = memo(({ setActiveTab, setIsVisible }: any) => {
               onClick={() => {
                 setIsVisible(false);
                 setTimeout(() => {
-                  setActiveTab("home");
+                  setActiveTab((value: any) => {
+                    return { prev: "home", current: value.prev };
+                  });
                 }, 300);
               }}
             >
-              Save and open demo
+              {language.Registration["Save_and_open_demo"]}
             </Button>
           </DrawerClose>
         </DrawerFooter>

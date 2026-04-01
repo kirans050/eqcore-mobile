@@ -11,31 +11,64 @@ import NewsTab from "@/components/pages/NewsTab";
 import { useAppContext } from "@/lib/AppContext";
 import Registration from "@/components/pages/Registration";
 import KYC from "@/components/pages/KYC";
+import EconomicCalender from "@/components/pages/EconomicCalender";
+import MyAccounts from "@/components/pages/MyAccounts";
+import AdjustBalance from "@/components/pages/AdjustBalance";
+import TradeOperation from "@/components/pages/TradeOperation";
+import PersonalDetails from "@/components/pages/PersonalDetails";
+import Help from "@/components/pages/Help";
+import TradingAnalytics from "@/components/pages/TradingAnalytics";
+import TradeDetails from "@/components/pages/TradeDetails";
 
 export default function Page() {
-  const { setHeaderCollapsed, activeTab } = useAppContext();
+  const { setHeaderCollapsed, activeTab, hideHeader, hideNavBar } =
+    useAppContext();
   const greetingRef = useRef<HTMLDivElement | null>(null);
 
   function handleScroll(e: React.UIEvent<HTMLElement>) {
-    if (activeTab !== "home" || !greetingRef.current) return;
+    if (activeTab?.current !== "home" || !greetingRef.current) return;
     const greetingBottom = greetingRef.current.offsetHeight;
     setHeaderCollapsed(e.currentTarget.scrollTop >= greetingBottom);
   }
 
   return (
     <div className="flex h-screen flex-col overflow-hidden">
-      {activeTab == "registration" || activeTab == "kyc" ? null : <AppHeader />}
+      {activeTab?.current == "registration" ||
+      activeTab?.current == "kyc" ||
+      activeTab?.current == "EconomicCalender" ||
+      activeTab?.current == "MyAccounts" ||
+      activeTab?.current == "AdjustBalance" ||
+      activeTab?.current == "TradeOperation" ||
+      activeTab?.current == "PersonalDetails" ||
+      activeTab?.current == "TradingAnalytics" ||
+      activeTab?.current == "TradeDetails" ||
+      hideHeader ? null : (
+        <AppHeader />
+      )}
       <main className="flex-1 overflow-y-auto" onScroll={handleScroll}>
-        {activeTab === "home" && <HomeTab greetingRef={greetingRef} />}
-        {activeTab === "watchlists" && <WatchlistsTab />}
-        {activeTab === "portfolio" && <PortfolioTab />}
-        {activeTab === "search" && <SearchTab />}
-        {activeTab === "news" && <NewsTab />}
-        {activeTab === "registration" && <Registration />}
-        {activeTab === "kyc" && <KYC />}
+        {activeTab?.current === "home" && <HomeTab greetingRef={greetingRef} />}
+        {activeTab?.current === "watchlists" && <WatchlistsTab />}
+        {activeTab?.current === "portfolio" && <PortfolioTab />}
+        {activeTab?.current === "search" && <SearchTab />}
+        {activeTab?.current === "news" && <NewsTab />}
+        {activeTab?.current === "registration" && <Registration />}
+        {activeTab?.current === "kyc" && <KYC />}
+        {activeTab?.current === "EconomicCalender" && <EconomicCalender />}
+        {activeTab?.current === "MyAccounts" && <MyAccounts />}
+        {activeTab?.current === "AdjustBalance" && <AdjustBalance />}
+        {activeTab?.current === "TradeOperation" && <TradeOperation />}
+        {activeTab?.current === "PersonalDetails" && <PersonalDetails />}
+        {activeTab?.current === "Help" && <Help />}
+        {activeTab?.current === "TradingAnalytics" && <TradingAnalytics />}
+        {activeTab?.current === "TradeDetails" && <TradeDetails />}
       </main>
-      {activeTab == "registration" || activeTab == "kyc" ? null : (
-        <BottomNav active={activeTab} />
+      {activeTab?.current == "registration" ||
+      activeTab?.current == "kyc" ||
+      activeTab?.current == "EconomicCalender" ||
+      activeTab?.current == "TradeDetails" ||
+      hideNavBar ||
+      activeTab?.current == "AdjustBalance" ? null : (
+        <BottomNav active={activeTab?.current} />
       )}
     </div>
   );

@@ -2,20 +2,27 @@ import { NewsItem } from "@/types/HomeTab";
 import { Card, CardContent } from "../ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import SectionHeader from "./SectionHeader";
+import { useAppContext } from "@/lib/AppContext";
 
 function NewsSection({ newsItems }: { newsItems: NewsItem[] }) {
+  const { language } = useAppContext();
   return (
     <div className="mb-4">
       <SectionHeader title="News" showArrow={true} />
       <Card className="mx-4 py-2">
         <CardContent className="p-0">
           <Tabs defaultValue="Latest">
-            <TabsList className="mx-4 mt-3 mb-3 w-fit">
+            <TabsList
+              className="mx-4 mt-3 mb-3 w-fit"
+              style={{
+                background: `var(--form-backgroundColor)`,
+              }}
+            >
               <TabsTrigger value="Latest" className="flex-1">
-                Latest
+                {language.Home["Latest"]}
               </TabsTrigger>
               <TabsTrigger value="For you" className="flex-1">
-                For you
+                {language.Home["For_you"]}
               </TabsTrigger>
             </TabsList>
             <TabsContent value="Latest">
@@ -28,7 +35,7 @@ function NewsSection({ newsItems }: { newsItems: NewsItem[] }) {
                     <p className="text-sm font-semibold leading-snug">
                       {item.breaking && (
                         <span style={{ color: "var(--colorNeutral)" }}>
-                          Breaking:{" "}
+                          {language.Home["Breaking"]}:{" "}
                         </span>
                       )}
                       {item.title}
@@ -53,7 +60,7 @@ function NewsSection({ newsItems }: { newsItems: NewsItem[] }) {
                     <p className="text-sm font-semibold leading-snug">
                       {item.breaking && (
                         <span style={{ color: "var(--colorNeutral)" }}>
-                          Breaking:{" "}
+                          {language.Home["Breaking"]}:{" "}
                         </span>
                       )}
                       {item.title}

@@ -2,23 +2,30 @@ import { MostTraded } from "@/types/HomeTab";
 import { Card, CardContent } from "../ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import SectionHeader from "./SectionHeader";
+import { useAppContext } from "@/lib/AppContext";
 
 function MostTradedSection({ mostTraded }: { mostTraded: MostTraded[] }) {
+  const { language } = useAppContext();
   return (
     <div className="mb-4">
       <SectionHeader title="Most traded" showArrow={true} />
       <Card className="mx-4 py-2">
         <CardContent className="p-0">
           <Tabs defaultValue="Today">
-            <TabsList className="mx-4 mt-3 mb-3 w-[calc(100%-32px)]">
+            <TabsList
+              className="mx-4 mt-3 mb-3 w-[calc(100%-32px)]"
+              style={{
+                background: `var(--form-backgroundColor)`,
+              }}
+            >
               <TabsTrigger value="Today" className="flex-1">
-                Today
+                {language.Home["Today"]}
               </TabsTrigger>
               <TabsTrigger value="This week" className="flex-1">
-                This week
+                {language.Home["This_week"]}
               </TabsTrigger>
               <TabsTrigger value="This month" className="flex-1">
-                This month
+                {language.Home["This_month"]}
               </TabsTrigger>
             </TabsList>
             <TabsContent value="Today">
@@ -132,7 +139,7 @@ function MostTradedSection({ mostTraded }: { mostTraded: MostTraded[] }) {
               className="text-sm"
               style={{ color: "var(--colorPrimary)" }}
             >
-              Show all
+              {language.Home["Show_all"]}
             </button>
           </div>
         </CardContent>

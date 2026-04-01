@@ -1,3 +1,4 @@
+import { useAppContext } from "@/lib/AppContext";
 import { Button } from "../ui/button";
 
 const ComponentFooter = ({
@@ -5,6 +6,7 @@ const ComponentFooter = ({
   showVerifyLaterBtn,
   continueClickHandler,
 }: any) => {
+  const { language } = useAppContext();
   return (
     <div className="w-full flex flex-col gap-2">
       <Button
@@ -16,11 +18,11 @@ const ComponentFooter = ({
         disabled={disableContinueBtn}
         onClick={continueClickHandler}
       >
-        Continue
+        {language.Registration["Continue"]}
       </Button>
       {showVerifyLaterBtn && (
         <Button variant="outline" className={"w-full"}>
-          Verify later
+          {language.Registration["Verify_later"]}
         </Button>
       )}
     </div>

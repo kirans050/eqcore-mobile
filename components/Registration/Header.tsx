@@ -14,8 +14,8 @@ import {
 } from "@/components/ui/drawer";
 import { useAppContext } from "@/lib/AppContext";
 
-const DrawerComponent = memo(({ setActiveTab, setIsVisible }: any) => {
-  const { language } = useAppContext();
+const DrawerComponent = memo(({ pageBackHandler, setIsVisible }: any) => {
+  const { language, setHideNavHeaderBar } = useAppContext();
   return (
     <Drawer>
       <DrawerTrigger asChild>
@@ -48,9 +48,11 @@ const DrawerComponent = memo(({ setActiveTab, setIsVisible }: any) => {
               onClick={() => {
                 setIsVisible(false);
                 setTimeout(() => {
-                  setActiveTab((value: any) => {
-                    return { prev: "home", current: value.prev };
+                  setHideNavHeaderBar({
+                    navBar: false,
+                    header: false,
                   });
+                  pageBackHandler();
                 }, 300);
               }}
             >
@@ -64,9 +66,11 @@ const DrawerComponent = memo(({ setActiveTab, setIsVisible }: any) => {
               onClick={() => {
                 setIsVisible(false);
                 setTimeout(() => {
-                  setActiveTab((value: any) => {
-                    return { prev: "home", current: value.prev };
+                  setHideNavHeaderBar({
+                    navBar: false,
+                    header: false,
                   });
+                  pageBackHandler();
                 }, 300);
               }}
             >
@@ -80,7 +84,7 @@ const DrawerComponent = memo(({ setActiveTab, setIsVisible }: any) => {
 });
 
 const ComponentHeader = memo(
-  ({ setActiveTab, showBackArrow, goBack, setIsVisible }: any) => {
+  ({ pageBackHandler, showBackArrow, goBack, setIsVisible }: any) => {
     return (
       <div
         className={cn(
@@ -91,7 +95,7 @@ const ComponentHeader = memo(
         <div className="flex items-center justify-end gap-3">
           <MessageCircleMore size={18} />
           <DrawerComponent
-            setActiveTab={setActiveTab}
+            pageBackHandler={pageBackHandler}
             setIsVisible={setIsVisible}
           />
         </div>

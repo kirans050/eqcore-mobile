@@ -31,7 +31,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Card, CardContent } from "./ui/card";
 import { Button } from "./ui/button";
 
@@ -75,7 +75,6 @@ export default function AppHeader() {
     headerCollapsed,
     openSidebar,
     setOpenSidebar,
-    setActiveTab,
     language,
     setAccountSelected,
     accountsList,
@@ -83,8 +82,9 @@ export default function AppHeader() {
     setAccountTab,
     openAccountModal,
     setOpenAccountModal,
-    KycVerified,
     selectedAccount,
+    pageNextHandler,
+    setHideNavHeaderBar,
   } = useAppContext();
 
   const firstSection = useMemo(() => {
@@ -114,20 +114,22 @@ export default function AppHeader() {
         mainLabel: language.Header[`Economic_calendar`],
         descriptionLabel: "",
         onClick: () => {
-          setActiveTab((value: any) => {
-            return { prev: value.current, current: "EconomicCalender" };
-            // return { prev: value.current, current: "EconomicCalender" };
+          setHideNavHeaderBar({
+            navBar: true,
+            header: true,
           });
+          pageNextHandler("EconomicCalender");
         },
       },
     ];
   }, [
-    setActiveTab,
+    pageNextHandler,
     language,
     setAccountTab,
     setAccountSelected,
     accountsList,
     accountTab,
+    setHideNavHeaderBar,
   ]);
 
   const secondSection = useMemo(() => {
@@ -155,9 +157,11 @@ export default function AppHeader() {
           mainLabel: language.Header[`My_accounts`],
           descriptionLabel: "Account (CFD)",
           onClick: () => {
-            setActiveTab((value: any) => {
-              return { prev: value.current, current: "MyAccounts" };
+            setHideNavHeaderBar({
+              navBar: false,
+              header: true,
             });
+            pageNextHandler("MyAccounts");
           },
         },
       );
@@ -167,9 +171,11 @@ export default function AppHeader() {
         mainLabel: language.Header[`My_accounts`],
         descriptionLabel: "Demo - Account 1",
         onClick: () => {
-          setActiveTab((value: any) => {
-            return { prev: value.current, current: "MyAccounts" };
+          setHideNavHeaderBar({
+            navBar: false,
+            header: true,
           });
+          pageNextHandler("MyAccounts");
         },
       });
     }
@@ -180,9 +186,11 @@ export default function AppHeader() {
         mainLabel: language.Header[`Personal_details`],
         descriptionLabel: "",
         onClick: () => {
-          setActiveTab((value: any) => {
-            return { prev: value.current, current: "PersonalDetails" };
+          setHideNavHeaderBar({
+            navBar: false,
+            header: true,
           });
+          pageNextHandler("PersonalDetails");
         },
       },
       {
@@ -190,9 +198,11 @@ export default function AppHeader() {
         mainLabel: language.Header[`Trading_analytics`],
         descriptionLabel: "",
         onClick: () => {
-          setActiveTab((value: any) => {
-            return { prev: value.current, current: "TradingAnalytics" };
+          setHideNavHeaderBar({
+            navBar: false,
+            header: true,
           });
+          pageNextHandler("TradingAnalytics");
         },
       },
       {
@@ -207,7 +217,7 @@ export default function AppHeader() {
       },
     );
     return arr;
-  }, [accountTab]);
+  }, [accountTab, pageNextHandler, setHideNavHeaderBar]);
 
   const thirdSection = useMemo(() => {
     let arr = [
@@ -478,12 +488,13 @@ export default function AppHeader() {
                 <Button
                   variant="outline"
                   className={"w-full bg-transparent"}
-                  onClick={() =>
-                    setActiveTab((value: any) => ({
-                      prev: value?.prev,
-                      current: "AdjustBalance",
-                    }))
-                  }
+                  onClick={() => {
+                    setHideNavHeaderBar({
+                      navBar: true,
+                      header: true,
+                    });
+                    pageNextHandler("AdjustBalance");
+                  }}
                 >
                   {language.Accounts["Adjust_balance"]}
                 </Button>
@@ -491,9 +502,11 @@ export default function AppHeader() {
                   variant="outline"
                   className={"w-full bg-transparent"}
                   onClick={() => {
-                    setActiveTab((value: any) => {
-                      return { prev: value.current, current: "MyAccounts" };
+                    setHideNavHeaderBar({
+                      navBar: false,
+                      header: true,
                     });
+                    pageNextHandler("MyAccounts");
                     setOpenAccountModal(false);
                   }}
                 >
@@ -533,9 +546,11 @@ export default function AppHeader() {
                     borderColor: "var(--colorPrimary)",
                   }}
                   onClick={() => {
-                    setActiveTab((value: any) => {
-                      return { prev: value.current, current: "kyc" };
+                    setHideNavHeaderBar({
+                      navBar: true,
+                      header: true,
                     });
+                    pageNextHandler("kyc");
                     setOpenAccountModal(false);
                   }}
                 >
@@ -545,9 +560,11 @@ export default function AppHeader() {
                   variant="outline"
                   className={"w-full bg-transparent"}
                   onClick={() => {
-                    setActiveTab((value: any) => {
-                      return { prev: value.current, current: "MyAccounts" };
+                    setHideNavHeaderBar({
+                      navBar: false,
+                      header: true,
                     });
+                    pageNextHandler("MyAccounts");
                     setOpenAccountModal(false);
                   }}
                 >

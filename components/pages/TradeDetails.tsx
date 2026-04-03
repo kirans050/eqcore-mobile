@@ -7,7 +7,8 @@ import { toast } from "sonner";
 
 const TradeDetails = () => {
   const [isVisible, setIsVisible] = useState(true);
-  const { setActiveTab, language, accountsList } = useAppContext();
+  const { language, pageBackHandler, setHideNavHeaderBar, pageNextHandler } =
+    useAppContext();
 
   const copyToClipboard = async (text: string) => {
     try {
@@ -34,9 +35,11 @@ const TradeDetails = () => {
             onClick={() => {
               setIsVisible(false);
               setTimeout(() => {
-                setActiveTab((value: any) => {
-                  return { prev: value?.current, current: value?.prev };
+                setHideNavHeaderBar({
+                  navBar: false,
+                  header: true,
                 });
+                pageBackHandler();
               }, 300);
             }}
             className="absolute left-0"
@@ -110,7 +113,16 @@ const TradeDetails = () => {
             </div>
           </CardContent>
         </Card>
-        <Card className="py-3">
+        <Card
+          className="py-3"
+          onClick={() => {
+            setHideNavHeaderBar({
+              navBar: true,
+              header: true,
+            });
+            pageNextHandler("Trade");
+          }}
+        >
           <CardContent className="px-4 flex items-center justify-between">
             <p className="text-xs">Gold</p>
             <ChevronRight

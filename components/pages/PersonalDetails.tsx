@@ -7,7 +7,7 @@ import { Button } from "../ui/button";
 
 const PersonalDetails = () => {
   const [isVisible, setIsVisible] = useState(true);
-  const { setActiveTab, language, setHideHeader, setHideNavBar } =
+  const { language, pageBackHandler, pageNextHandler, setHideNavHeaderBar } =
     useAppContext();
   const personlDetailsArr = useMemo(() => {
     return [
@@ -40,9 +40,7 @@ const PersonalDetails = () => {
             onClick={() => {
               setIsVisible(false);
               setTimeout(() => {
-                setActiveTab((value: any) => {
-                  return { prev: value?.current, current: value?.prev };
-                });
+                pageBackHandler();
               }, 300);
             }}
           />
@@ -86,12 +84,11 @@ const PersonalDetails = () => {
             }}
             className={"absolute bottom-0"}
             onClick={() => {
-              setHideNavBar(true);
-              setHideHeader(true);
-              setActiveTab((value: any) => ({
-                prev: value?.current,
-                current: "Help",
-              }));
+              setHideNavHeaderBar({
+                navBar: true,
+                header: true,
+              });
+              pageNextHandler("Help");
             }}
           >
             {language.PersonalDetails["Contact_us"]}

@@ -31,6 +31,8 @@ const AccountDetailsCard = ({
   language,
   tabSelected,
   KycVerified,
+  setHideNavHeaderBar,
+  pageNextHandler,
 }: any) => {
   const userDetails = useMemo(() => {
     return [
@@ -100,7 +102,17 @@ const AccountDetailsCard = ({
             }}
           >
             <p className="text-xs">{language.Accounts["Not_verified"]}</p>
-            <Button variant="default" size={"xs"}>
+            <Button
+              variant="default"
+              size={"xs"}
+              onClick={() => {
+                setHideNavHeaderBar({
+                  navBar: true,
+                  header: true,
+                });
+                pageNextHandler("kyc");
+              }}
+            >
               {language.Accounts["Verify_now"]}
             </Button>
           </div>
@@ -115,11 +127,12 @@ const AccountOperations = ({
   tabSelected,
   currentAccount,
   KycVerified,
-  setActiveTab,
   setRenameDetails,
   item,
   setRenameDrawer,
   deleteAccountHandler,
+  setHideNavHeaderBar,
+  pageNextHandler,
 }: any) => {
   return (
     <>
@@ -134,9 +147,11 @@ const AccountOperations = ({
           <div
             className="flex flex-col items-center min-w-fit"
             onClick={() => {
-              setActiveTab((value: any) => {
-                return { prev: value.current, current: "AdjustBalance" };
+              setHideNavHeaderBar({
+                navBar: true,
+                header: true,
               });
+              pageNextHandler("AdjustBalance");
             }}
           >
             <WalletMinimal size={18} />
@@ -145,9 +160,11 @@ const AccountOperations = ({
           <div
             className="flex flex-col items-center min-w-fit"
             onClick={() => {
-              setActiveTab((value: any) => {
-                return { prev: value.current, current: "TradeOperation" };
+              setHideNavHeaderBar({
+                navBar: false,
+                header: true,
               });
+              pageNextHandler("TradeOperation");
             }}
           >
             <Settings2 size={18} />
@@ -250,9 +267,11 @@ const AccountOperations = ({
           <div
             className="flex flex-col items-center min-w-fit"
             onClick={() => {
-              setActiveTab((value: any) => {
-                return { prev: value.current, current: "TradeOperation" };
+              setHideNavHeaderBar({
+                navBar: false,
+                header: true,
               });
+              pageNextHandler("TradeOperation");
             }}
           >
             <Settings2 size={18} />
@@ -304,7 +323,6 @@ const AccountOperations = ({
 
 const MyAccounts = () => {
   const {
-    setActiveTab,
     language,
     accountsList,
     accountTab,
@@ -312,8 +330,10 @@ const MyAccounts = () => {
     accountSelected,
     setAccountSelected,
     KycVerified,
-    setHideNavBar,
+    setHideNavHeaderBar,
     setAccountsList,
+    pageBackHandler,
+    pageNextHandler,
   } = useAppContext();
   const [isVisible, setIsVisible] = useState(true);
   const accountType = useMemo(() => {
@@ -380,9 +400,11 @@ const MyAccounts = () => {
                 onClick={() => {
                   setIsVisible(false);
                   setTimeout(() => {
-                    setActiveTab((value: any) => {
-                      return { prev: "home", current: value?.prev };
+                    setHideNavHeaderBar({
+                      navBar: false,
+                      header: false,
                     });
+                    pageBackHandler();
                   }, 300);
                 }}
                 className="absolute left-0 top-0"
@@ -558,17 +580,20 @@ const MyAccounts = () => {
                                 language={language}
                                 KycVerified={KycVerified}
                                 tabSelected={tabSelected}
+                                setHideNavHeaderBar={setHideNavHeaderBar}
+                                pageNextHandler={pageNextHandler}
                               />
                               <AccountOperations
                                 tabSelected={tabSelected}
                                 language={language}
                                 currentAccount={item?.login == accountSelected}
                                 KycVerified={KycVerified}
-                                setActiveTab={setActiveTab}
                                 setRenameDetails={setRenameDetails}
                                 item={item}
                                 setRenameDrawer={setRenameDrawer}
                                 deleteAccountHandler={deleteAccountHandler}
+                                pageNextHandler={pageNextHandler}
+                                setHideNavHeaderBar={setHideNavHeaderBar}
                               />
                             </AccordionContent>
                           </AccordionItem>
@@ -590,7 +615,10 @@ const MyAccounts = () => {
                   if (tabSelected == "Live") {
                     setShowCompleteRegistrationDrawer(true);
                   } else {
-                    setHideNavBar(true);
+                    setHideNavHeaderBar({
+                      navBar: true,
+                      header: true,
+                    });
                     setOpenCreateAccountModal(true);
                   }
                 }}
@@ -648,9 +676,11 @@ const MyAccounts = () => {
                     }}
                     className={"w-full"}
                     onClick={() => {
-                      setActiveTab((value: any) => {
-                        return { prev: value.current, current: "kyc" };
+                      setHideNavHeaderBar({
+                        navBar: true,
+                        header: true,
                       });
+                      pageNextHandler("kyc");
                     }}
                   >
                     {language.Accounts["Complete_registration"]}

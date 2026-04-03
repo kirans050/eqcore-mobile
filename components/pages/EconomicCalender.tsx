@@ -50,7 +50,7 @@ const RegionComponent = ({ checkBoxChange, countriesList, text }: any) => {
 };
 
 const EconomicCalender = () => {
-  const { setActiveTab, language } = useAppContext();
+  const { pageBackHandler, language, setHideNavHeaderBar } = useAppContext();
   const [isVisible, setIsVisible] = useState(true);
   const [openFilters, setOpenFilters] = useState(false);
   const [filterTab, setFilterTab] = useState("Region");
@@ -351,9 +351,11 @@ const EconomicCalender = () => {
             onClick={() => {
               setIsVisible(false);
               setTimeout(() => {
-                setActiveTab((value: any) => {
-                  return { prev: "home", current: value?.prev };
+                setHideNavHeaderBar({
+                  navBar: false,
+                  header: false,
                 });
+                pageBackHandler();
               }, 300);
             }}
           />

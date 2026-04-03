@@ -18,8 +18,8 @@ const AdjustBalance = () => {
     selectedAccount,
     accountsList,
     setAccountsList,
-    setActiveTab,
     accountTab,
+    pageBackHandler,
   } = useAppContext();
   const [balance, setBalance] = useState("0");
 
@@ -34,9 +34,7 @@ const AdjustBalance = () => {
     setAccountsList({ ...accountsList, [accountTab]: [...arr] });
     setIsVisible(false);
     setTimeout(() => {
-      setActiveTab((value: any) => {
-        return { prev: value?.current, current: value?.prev };
-      });
+      pageBackHandler();
     }, 300);
   };
 
@@ -60,9 +58,7 @@ const AdjustBalance = () => {
               onClick={() => {
                 setIsVisible(false);
                 setTimeout(() => {
-                  setActiveTab((value: any) => {
-                    return { prev: value?.current, current: value?.prev };
-                  });
+                  pageBackHandler();
                 }, 300);
               }}
             />

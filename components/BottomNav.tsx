@@ -11,7 +11,7 @@ interface BottomNavProps {
 }
 
 export default function BottomNav({ active }: BottomNavProps) {
-  const { setActiveTab, language } = useAppContext();
+  const { language, pageNextHandler } = useAppContext();
 
   const tabs = useMemo(() => {
     return [
@@ -50,15 +50,7 @@ export default function BottomNav({ active }: BottomNavProps) {
         return (
           <button
             key={tab.id}
-            onClick={() =>
-              setActiveTab((value: any) => {
-                if (value?.prev == "" && tab.id == "home") {
-                  return { ...value, current: "home" };
-                } else {
-                  return { prev: value?.current, current: tab.id };
-                }
-              })
-            }
+            onClick={() => pageNextHandler(tab.id)}
             className="flex flex-col items-center gap-0.5 px-3 py-1 text-[9px] transition-colors"
             style={{
               color: isActive

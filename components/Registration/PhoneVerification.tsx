@@ -20,7 +20,6 @@ import { useAppContext } from "@/lib/AppContext";
 
 const PhoneVerification = ({
   items,
-  setActiveTab,
   setRegistrationStep,
   setCountrySelected,
   countrySelected,
@@ -30,12 +29,12 @@ const PhoneVerification = ({
   showVerifyLaterBtn,
 }: any) => {
   const [isVisible, setIsVisible] = useState(true);
-  const { language } = useAppContext();
+  const { language, pageBackHandler } = useAppContext();
   return (
     <AnimationView animation="rightToLeft" isVisible={isVisible}>
       <div className="flex flex-col py-4 px-4 gap-5 h-full">
         <ComponentHeader
-          setActiveTab={setActiveTab}
+          pageBackHandler={pageBackHandler}
           showBackArrow={false}
           goBack={() => {}}
           setIsVisible={setIsVisible}

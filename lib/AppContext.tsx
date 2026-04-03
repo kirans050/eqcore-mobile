@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, useContext, useState, useRef, useEffect } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useRef,
+  useEffect,
+  useMemo,
+  useCallback,
+} from "react";
 import { useTheme, ThemeMode, ThemeColors } from "@/lib/useTheme";
 import en from "@/messages/en.json";
 
@@ -18,10 +26,6 @@ interface AppContextValue {
   setActiveTab: (tab: any) => void;
   openSidebar: boolean;
   setOpenSidebar: (tab: boolean) => void;
-  hideHeader: boolean;
-  setHideHeader: (tab: boolean) => void;
-  hideNavBar: boolean;
-  setHideNavBar: (tab: boolean) => void;
   language: any;
   setLanguage: (tab: boolean) => void;
   accountsList: any;
@@ -36,6 +40,10 @@ interface AppContextValue {
   setOpenAccountModal: (tab: any) => void;
   selectedAccount: any;
   setSelectedAccount: (tab: any) => void;
+  pageBackHandler: () => void;
+  pageNextHandler: (page: string) => void;
+  hideNavHeaderBar: any;
+  setHideNavHeaderBar: (val: any) => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -44,13 +52,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const { mode, themeColors, toggleTheme } = useTheme();
   const [headerCollapsed, setHeaderCollapsed] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  const [activeTab, setActiveTab] = useState<any>({
-    current: "TradeDetails",
-    prev: "",
-  });
+  const [activeTab, setActiveTab] = useState<any>(["TradingAnalytics"]);
   const [openSidebar, setOpenSidebar] = useState(false);
-  const [hideHeader, setHideHeader] = useState(true);
-  const [hideNavBar, setHideNavBar] = useState(true);
   const [language, setLanguage] = useState<any>({
     ...en,
   });
@@ -95,6 +98,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [KycVerified, setKycVerified] = useState(false);
   const [openAccountModal, setOpenAccountModal] = useState(false);
   const [selectedAccount, setSelectedAccount] = useState<any>({});
+  const [hideNavHeaderBar, setHideNavHeaderBar] = useState({
+    navBar: true,
+    header: true,
+  });
+
+  const pageBackHandler = useCallback(() => {
+    setActiveTab((value: any) => {
+      let arr = [...value];
+      arr.pop();
+      if (arr?.length == 0) {
+        return ["home"];
+      }
+      return [...arr];
+    });
+  }, [setAccountTab]);
+
+  const pageNextHandler = useCallback(
+    (page: string) => {
+      setActiveTab((value: any) => {
+        return [...value, page];
+      });
+    },
+    [setActiveTab],
+  );
 
   useEffect(() => {
     let arr = accountsList[accountTab] || [];
@@ -117,10 +144,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setActiveTab,
         openSidebar,
         setOpenSidebar,
-        hideNavBar,
-        setHideNavBar,
-        hideHeader,
-        setHideHeader,
         language,
         setLanguage,
         accountsList,
@@ -135,6 +158,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setOpenAccountModal,
         selectedAccount,
         setSelectedAccount,
+        pageBackHandler,
+        pageNextHandler,
+        hideNavHeaderBar,
+        setHideNavHeaderBar,
       }}
     >
       {children}

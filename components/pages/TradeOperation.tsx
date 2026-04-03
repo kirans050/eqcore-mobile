@@ -22,7 +22,7 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "../ui/drawer";
 const TradeOperation = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [leverageVisible, setLeverageVisible] = useState(false);
-  const { language, setActiveTab } = useAppContext();
+  const { language, pageBackHandler } = useAppContext();
   const [modeType, setModeType] = useState("Normal");
   const [oneTapTrading, setOneTapTrading] = useState(false);
   const [oneClickModal, setOneClickModal] = useState(false);
@@ -101,9 +101,7 @@ const TradeOperation = () => {
               onClick={() => {
                 setIsVisible(false);
                 setTimeout(() => {
-                  setActiveTab((value: any) => {
-                    return { prev: value?.current, current: value?.prev };
-                  });
+                  pageBackHandler();
                 }, 300);
               }}
             />

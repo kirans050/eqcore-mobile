@@ -33,11 +33,9 @@ import { useEffect, useState } from "react";
 
 export default function HomeTab({ greetingRef }: any) {
   const {
-    setActiveTab,
+    pageNextHandler,
     language,
-    accountsList,
-    accountTab,
-    accountSelected,
+    setHideNavHeaderBar,
     setOpenAccountModal,
     selectedAccount,
   } = useAppContext();
@@ -351,11 +349,13 @@ export default function HomeTab({ greetingRef }: any) {
           {kycStep == 0 ? (
             <CardContent
               className="flex items-center justify-between"
-              onClick={() =>
-                setActiveTab((value: any) => {
-                  return { prev: value.current, current: "registration" };
-                })
-              }
+              onClick={() => {
+                setHideNavHeaderBar({
+                  navBar: true,
+                  header: true,
+                });
+                pageNextHandler("registration");
+              }}
             >
               <div className="flex items-center gap-2">
                 <CalendarDays size={18} />
@@ -371,11 +371,13 @@ export default function HomeTab({ greetingRef }: any) {
           ) : (
             <CardContent
               className="flex items-center justify-between"
-              onClick={() =>
-                setActiveTab((value: any) => {
-                  return { prev: value.current, current: "kyc" };
-                })
-              }
+              onClick={() => {
+                setHideNavHeaderBar({
+                  navBar: true,
+                  header: true,
+                });
+                pageNextHandler("kyc");
+              }}
             >
               <div className="flex items-center gap-2">
                 <IdCard size={18} />

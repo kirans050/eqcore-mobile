@@ -11,7 +11,6 @@ const Registration = () => {
     { label: "Russia", value: "russia" },
   ];
 
-  const { setActiveTab } = useAppContext();
   const [countrySelected, setCountrySelected] = useState<string | null>(null);
   const [registrationStep, setRegistrationStep] = useState("phone");
   const [timeLeft, setTimeLeft] = useState(5);
@@ -76,7 +75,6 @@ const Registration = () => {
       {registrationStep == "phone" ? (
         <PhoneVerification
           items={items}
-          setActiveTab={setActiveTab}
           setRegistrationStep={setRegistrationStep}
           setCountrySelected={setCountrySelected}
           countrySelected={countrySelected}
@@ -87,7 +85,6 @@ const Registration = () => {
         />
       ) : (
         <OtpVerification
-          setActiveTab={setActiveTab}
           setRegistrationStep={setRegistrationStep}
           showVerifyLaterBtn={showVerifyLaterBtn}
           optValue={optValue}

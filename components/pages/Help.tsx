@@ -13,8 +13,7 @@ import { Card, CardContent } from "../ui/card";
 
 const Help = () => {
   const [isVisible, setIsVisible] = useState(true);
-  const { setActiveTab, language, setHideHeader, setHideNavBar } =
-    useAppContext();
+  const { pageBackHandler, language, setHideNavHeaderBar } = useAppContext();
 
   const helpList = useMemo(() => {
     return [
@@ -55,11 +54,11 @@ const Help = () => {
             onClick={() => {
               setIsVisible(false);
               setTimeout(() => {
-                setHideHeader(false);
-                setHideNavBar(false);
-                setActiveTab((value: any) => {
-                  return { prev: value?.current, current: value?.prev };
+                setHideNavHeaderBar({
+                  navBar: false,
+                  header: false,
                 });
+                pageBackHandler();
               }, 300);
             }}
           />

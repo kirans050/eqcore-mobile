@@ -8,7 +8,6 @@ import ComponentFooter from "./Footer";
 import { useAppContext } from "@/lib/AppContext";
 
 const OtpVerification = ({
-  setActiveTab,
   setRegistrationStep,
   showVerifyLaterBtn,
   optValue,
@@ -17,7 +16,7 @@ const OtpVerification = ({
   disableOtpContinueBtn,
   startTimer,
 }: any) => {
-  const { language } = useAppContext();
+  const { language, pageBackHandler } = useAppContext();
   const [isVisible, setIsVisible] = useState(true);
 
   const formatTime = (seconds: number) => {
@@ -30,7 +29,7 @@ const OtpVerification = ({
     <AnimationView animation="rightToLeft" isVisible={isVisible}>
       <div className="flex flex-col py-4 px-4 gap-5 h-full">
         <ComponentHeader
-          setActiveTab={setActiveTab}
+          pageBackHandler={pageBackHandler}
           showBackArrow={true}
           goBack={() => {
             setIsVisible(false);

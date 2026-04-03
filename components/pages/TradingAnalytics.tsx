@@ -3,8 +3,10 @@ import AnimationView from "../common/AnimationView";
 import {
   ArrowLeft,
   Bitcoin,
-  Calendar,
+  Calendar as CalendarIcon,
+  CalendarRange,
   ChartCandlestick,
+  ChevronDownIcon,
   ChevronRight,
   Info,
   ListFilter,
@@ -20,10 +22,22 @@ import { Button } from "../ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "../ui/drawer";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { Calendar } from "../ui/calendar";
 
 const TradeCards = () => {
+  const { setHideNavHeaderBar, pageNextHandler } = useAppContext();
   return (
-    <Card className="py-2 w-full">
+    <Card
+      className="py-2 w-full"
+      onClick={() => {
+        setHideNavHeaderBar({
+          navBar: true,
+          header: true,
+        });
+        pageNextHandler("TradeDetails");
+      }}
+    >
       <CardContent className="px-2 flex items-center justify-between">
         <div className="flex items-center gap-1">
           <Bitcoin size={22} />
@@ -589,7 +603,8 @@ const MostPopularWithOtherTraders = ({ language }: any) => {
 
 const TradingAnalytics = () => {
   const [isVisible, setIsVisible] = useState(true);
-  const { setActiveTab, language, accountsList } = useAppContext();
+  const { language, accountsList, pageBackHandler, setHideNavHeaderBar } =
+    useAppContext();
   const dateRange = [
     { label: "24H", value: "24H" },
     {
@@ -611,7 +626,7 @@ const TradingAnalytics = () => {
     },
     {
       label: "Calendar",
-      value: <Calendar size={18} />,
+      value: <CalendarIcon size={18} />,
     },
   ];
   const [dateFilter, setDateFilter] = useState(dateRange[0]?.label);
@@ -634,6 +649,14 @@ const TradingAnalytics = () => {
   }, [language]);
   const [filterSelected, setFilterSelected] = useState(filterTab[0]?.value);
   const [filterAccSelected, setFilterAccSelected] = useState("All");
+  const [calenderDrawer, setCalenderDrawer] = useState(false);
+  const [dateSelected, setDateSelected] = useState({
+    from: "20 Mar 2026",
+    to: "03 Apr 2026",
+  });
+
+  const [openCalender, setOpenCalender] = useState(false);
+  const [date, setDate] = React.useState<Date>();
   return (
     <AnimationView animation="rightToLeft" isVisible={isVisible}>
       <div className="flex flex-col px-4 py-4 gap-3">
@@ -643,9 +666,11 @@ const TradingAnalytics = () => {
             onClick={() => {
               setIsVisible(false);
               setTimeout(() => {
-                setActiveTab((value: any) => {
-                  return { prev: value?.current, current: value?.prev };
+                setHideNavHeaderBar({
+                  navBar: false,
+                  header: false,
                 });
+                pageBackHandler();
               }, 300);
             }}
           />
@@ -671,7 +696,14 @@ const TradingAnalytics = () => {
         >
           <TabsList className=" w-full">
             {dateRange.map((item, index) => (
-              <TabsTrigger key={index} value={item?.label} className="flex-1">
+              <TabsTrigger
+                key={index}
+                value={item?.label}
+                className="flex-1"
+                onClick={() => {
+                  if (typeof item?.value == "object") setCalenderDrawer(true);
+                }}
+              >
                 {item?.value}
               </TabsTrigger>
             ))}
@@ -793,6 +825,55 @@ const TradingAnalytics = () => {
                   )}
                 </div>
               </RadioGroup>
+            </div>
+          </div>
+        </DrawerContent>
+      </Drawer>
+
+      <Drawer
+        open={calenderDrawer}
+        onOpenChange={(e) => {
+          if (e == false) {
+            setCalenderDrawer(e);
+          }
+        }}
+      >
+        <DrawerContent className="data-[vaul-drawer-direction=bottom]:min-h-[50vh] data-[vaul-drawer-direction=bottom]:max-h-[50vh] ">
+          <DrawerHeader className="hidden">
+            <DrawerTitle></DrawerTitle>
+          </DrawerHeader>
+          <div
+            className="flex flex-col gap-4  w-full  px-3 py-4 h-[50vh]"
+            style={{
+              background: "var(--colorBackground)",
+            }}
+          >
+            <div className="flex justify-end">
+              <Button
+                variant={"outline"}
+                style={{
+                  backgroundColor: "transparent",
+                  boxShadow: "none",
+                }}
+              >
+                {language.TradingAnalytics["Done"]}
+              </Button>
+            </div>
+            <div className="flex flex-col gap-4">
+              <div className="flex justify-between items-center">
+                <p>{language.TradingAnalytics["From"]}</p>
+                <div className="flex items-center gap-2">
+                  <p>{dateSelected?.from}</p>
+                  <ChevronRight size={18} />
+                </div>
+              </div>
+              <div className="flex justify-between items-center">
+                <p>{language.TradingAnalytics["To"]}</p>
+                <div className="flex items-center gap-2">
+                  <p>{dateSelected?.to}</p>
+                  <ChevronRight size={18} />
+                </div>
+              </div>
             </div>
           </div>
         </DrawerContent>

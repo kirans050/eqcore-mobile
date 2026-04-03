@@ -21,7 +21,7 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "../ui/drawer";
 const AccountType = ({
   language,
   setIsVisible,
-  setHideNavBar,
+  setHideNavHeaderBar,
   isVisible,
   setOpenCreateAccountModal,
   setIsVisible1,
@@ -44,7 +44,10 @@ const AccountType = ({
             onClick={() => {
               setIsVisible(false);
               setTimeout(() => {
-                setHideNavBar(false);
+                setHideNavHeaderBar({
+                  navBar: false,
+                  header: true,
+                });
                 setOpenCreateAccountModal(false);
               }, 300);
             }}
@@ -168,6 +171,10 @@ const AccountType = ({
           onClick={() => {
             setIsVisible(false);
             setTimeout(() => {
+              setHideNavHeaderBar({
+                navBar: true,
+                header: true,
+              });
               setIsVisible1(true);
             }, 300);
           }}
@@ -343,7 +350,7 @@ const AccountPassword = ({
   accType,
   setOpenForgotPass,
   setIsVisible1,
-  setHideNavBar,
+  setHideNavHeaderBar,
   setOpenCreateAccountModal,
 }: any) => {
   const [password, setPassword] = useState("");
@@ -379,7 +386,10 @@ const AccountPassword = ({
               onClick={() => {
                 setIsVisible2(false);
                 setTimeout(() => {
-                  setHideNavBar(false);
+                  setHideNavHeaderBar({
+                    navBar: false,
+                    header: true,
+                  });
                   setOpenCreateAccountModal(false);
                 }, 300);
               }}
@@ -469,7 +479,7 @@ const CFDAccountResult = ({
   currencyCountry,
   accountTab,
   setIsVisible3,
-  setHideNavBar,
+  setHideNavHeaderBar,
   setOpenCreateAccountModal,
   accountsList,
   accountSelected,
@@ -497,7 +507,10 @@ const CFDAccountResult = ({
             onClick={() => {
               setIsVisible3(false);
               setTimeout(() => {
-                setHideNavBar(false);
+                setHideNavHeaderBar({
+                  navBar: false,
+                  header: true,
+                });
                 setOpenCreateAccountModal(false);
               }, 300);
             }}
@@ -574,7 +587,10 @@ const CFDAccountResult = ({
             onClick={() => {
               setIsVisible3(false);
               setTimeout(() => {
-                setHideNavBar(false);
+                setHideNavHeaderBar({
+                  navBar: false,
+                  header: true,
+                });
                 setOpenCreateAccountModal(false);
               }, 300);
             }}
@@ -594,7 +610,7 @@ const CreateAccount = ({ setOpenCreateAccountModal }: any) => {
   const [isVisible3, setIsVisible3] = useState(false);
   const {
     language,
-    setHideNavBar,
+    setHideNavHeaderBar,
     accountTab,
     setAccountsList,
     accountsList,
@@ -609,7 +625,7 @@ const CreateAccount = ({ setOpenCreateAccountModal }: any) => {
       <AccountType
         language={language}
         setIsVisible={setIsVisible}
-        setHideNavBar={setHideNavBar}
+        setHideNavHeaderBar={setHideNavHeaderBar}
         isVisible={isVisible}
         setOpenCreateAccountModal={setOpenCreateAccountModal}
         setIsVisible1={setIsVisible1}
@@ -640,7 +656,7 @@ const CreateAccount = ({ setOpenCreateAccountModal }: any) => {
         setIsVisible1={setIsVisible1}
         accType={accType}
         setOpenForgotPass={setOpenForgotPass}
-        setHideNavBar={setHideNavBar}
+        setHideNavHeaderBar={setHideNavHeaderBar}
         setOpenCreateAccountModal={setOpenCreateAccountModal}
       />
 
@@ -651,7 +667,7 @@ const CreateAccount = ({ setOpenCreateAccountModal }: any) => {
         currencyCountry={currencyCountry}
         accountTab={accountTab}
         setIsVisible3={setIsVisible3}
-        setHideNavBar={setHideNavBar}
+        setHideNavHeaderBar={setHideNavHeaderBar}
         setOpenCreateAccountModal={setOpenCreateAccountModal}
         accountsList={accountsList}
         accountSelected={accountSelected}

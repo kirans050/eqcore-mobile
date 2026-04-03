@@ -137,7 +137,8 @@ const KycDocumentPhoto = ({
 };
 
 const KYC = () => {
-  const { setActiveTab, language } = useAppContext();
+  const { pageBackHandler, language, setHideNavHeaderBar, activeTab } =
+    useAppContext();
   const [isVisible, setIsVisible] = useState(true);
   const [kycStep, setKycStep] = useState(0);
   const dialogRef = useRef<any>(null);
@@ -204,9 +205,18 @@ const KYC = () => {
             onClick={() => {
               setIsVisible(false);
               setTimeout(() => {
-                setActiveTab((value: any) => {
-                  return { prev: "home", current: value.prev };
-                });
+                if (activeTab[activeTab?.length - 2] == "MyAccounts") {
+                  setHideNavHeaderBar({
+                    navBar: false,
+                    header: true,
+                  });
+                } else {
+                  setHideNavHeaderBar({
+                    navBar: false,
+                    header: false,
+                  });
+                }
+                pageBackHandler();
               }, 300);
             }}
           />
